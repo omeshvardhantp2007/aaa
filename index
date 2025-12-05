@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indian Royal Personality Quiz - AI Portraits</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@400;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1c1c1c, #4a3b2a);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .container {
+      background: #fffcf5;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      max-width: 550px;
+      width: 100%;
+      text-align: center;
+      border: 4px solid #c5a059;
+      position: relative;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      color: #5c4033;
+      margin: 0 0 20px 0;
+      font-size: 2.2rem;
+    }
+
+    p {
+      color: #555;
+      line-height: 1.6;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    #start-screen {
+      animation: fadeIn 0.8s ease;
+    }
+
+    .hero-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #e0e0e0;
+      margin: 20px 0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #c5a059;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 25px;
+      text-align: left;
+      color: #222;
+    }
+
+    .options {
+      text-align: left;
+    }
+
+    .options label {
+      display: flex;
+      align-items: flex-start;
+      background: white;
+      border: 2px solid #e6e6e6;
+      padding: 15px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+    }
+
+    .options label:hover {
+      border-color: #c5a059;
+      background: #fff9e6;
+      transform: translateX(4px);
+    }
+
+    input[type="radio"] {
+      margin: 2px 15px 0 0;
+      accent-color: #c5a059;
+      transform: scale(1.3);
+      flex-shrink: 0;
+    }
+
+    button {
+      background: #5c4033;
+      color: #d4af37;
+      border: 2px solid #d4af37;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 25px;
+      width: 100%;
+      font-family: 'Cinzel', serif;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 5px 15px rgba(92, 64, 51, 0.3);
+    }
+
+    button:hover {
+      background: #d4af37;
+      color: #5c4033;
+      transform: translateY(-2px);
+    }
+
+    .result-box {
+      display: none;
+      animation: slideUp 0.6s ease;
+      text-align: center;
+    }
+
+    .img-container {
+      width: 100%;
+      height: 300px;
+      margin: 20px 0;
+      border: 5px solid #c5a059;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .result-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .ai-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #ff6b35;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      animation: pulse 2s infinite;
+      z-index: 10;
+    }
+
+    .loading {
+      padding: 40px 20px;
+    }
+
+    .spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #c5a059;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 15px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+        margin: 10px;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <div id="start-screen">
+      <span class="hero-icon">👑</span>
+      <h1>Royal Destiny</h1>
+      <p>Travel back to the golden era of Indian history.</p>
+      <p>Answer 5 strategic questions to reveal which legendary King or Queen's soul resides within you.</p>
+      <p style="font-size: 0.9rem; color: #888;">Are you a Warrior, a Builder, or a Peacemaker?</p>
+      <button onclick="startQuiz()">Enter the Court</button>
+    </div>
+
+    <div id="quiz-ui" style="display: none;">
+      <h1 style="font-size: 1.5rem; margin-bottom: 20px;">Royal Destiny</h1>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      
+      <div id="question-container"></div>
+      <button id="nextBtn" onclick="nextQuestion()">Next Question</button>
+    </div>
+
+    <div id="result-ui" class="result-box">
+      <!-- Results will be inserted here -->
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "1. The enemy is at the gates. What is your command?",
+        answers: [
+          { text: "Charge! Attack with full power.", trait: "valor" },
+          { text: "Send a diplomat to negotiate.", trait: "dharma" },
+          { text: "Use guerrilla tactics to ambush.", trait: "strategy" },
+          { text: "Fortify the city defenses.", trait: "culture" }
+        ]
+      },
+      {
+        question: "2. How do you want to be remembered?",
+        answers: [
+          { text: "As the bravest warrior.", trait: "valor" },
+          { text: "As a kind and just ruler.", trait: "dharma" },
+          { text: "As a genius mastermind.", trait: "strategy" },
+          { text: "As a builder of great temples.", trait: "culture" }
+        ]
+      },
+      {
+        question: "3. Choose a royal symbol:",
+        answers: [
+          { text: "A roaring Lion.", trait: "valor" },
+          { text: "The Wheel of Law.", trait: "dharma" },
+          { text: "A hidden Dagger.", trait: "strategy" },
+          { text: "An intricate Pillar.", trait: "culture" }
+        ]
+      },
+      {
+        question: "4. Your kingdom is flooding. You...",
+        answers: [
+          { text: "Ride out to save people yourself.", trait: "valor" },
+          { text: "Donate the treasury to the poor.", trait: "dharma" },
+          { text: "Redesign the river flow.", trait: "strategy" },
+          { text: "Build a new city on higher ground.", trait: "culture" }
+        ]
+      },
+      {
+        question: "5. Favorite subject?",
+        answers: [
+          { text: "Weaponry & Combat", trait: "valor" },
+          { text: "Ethics & Peace", trait: "dharma" },
+          { text: "Math & Logic", trait: "strategy" },
+          { text: "Arts & Architecture", trait: "culture" }
+        ]
+      }
+    ];
+
+    const aiPortraits = {
+      valor: {
+        title: "Rani Lakshmibai / Velu Nachiyar",
+        desc: "You are a fierce warrior! Like Velu Nachiyar (first Queen to fight British) or Rani of Jhansi, you fear nothing. You lead from the front.",
+        img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&h=600&fit=crop",
+        alt: "Majestic warrior queen in royal armor"
+      },
+      dharma: {
+        title: "Emperor Ashoka",
+        desc: "You are the Peacemaker. Like Ashoka the Great, true strength lies in kindness, justice, and welfare of all living beings.",
+        img: "https://images.unsplash.com/photo-1578631619186-3fb9ce86fdbe?w=500&h=600&fit=crop",
+        alt: "Wise emperor with dhamma wheel"
+      },
+      strategy: {
+        title: "Chhatrapati Shivaji Maharaj",
+        desc: "You are the Master Strategist. Like Shivaji Maharaj, you defeat stronger enemies using brain, geography, and clever tactics.",
+        img: "https://images.unsplash.com/photo-1604198397728-339f1790f0dd?w=500&h=600&fit=crop",
+        alt: "Strategic king with sword and mountain backdrop"
+      },
+      culture: {
+        title: "Raja Raja Chola I",
+        desc: "You are the Visionary Builder. Like the great Chola King, you create legacies like the Big Temple that last a thousand years.",
+        img: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=500&h=600&fit=crop",
+        alt: "Grand Chola king with temple architecture"
+      }
+    };
+
+    let currentQ = 0;
+    let scores = { valor: 0, dharma: 0, strategy: 0, culture: 0 };
+
+    function startQuiz() {
+      document.getElementById('start-screen').style.display = 'none';
+      document.getElementById('quiz-ui').style.display = 'block';
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      const data = questions[currentQ];
+      const percent = ((currentQ) / questions.length) * 100;
+      document.getElementById('progressFill').style.width = percent + '%';
+
+      let html = `<div class="question-text">${data.question}</div>
+                  <div class="options">`;
+      data.answers.forEach((ans, index) => {
+        html += `
+          <label>
+            <input type="radio" name="trait" value="${ans.trait}" id="q${currentQ}a${index}">
+            <span style="margin-left: 10px;">${ans.text}</span>
+          </label>
+        `;
+      });
+      html += `</div>`;
+      document.getElementById('question-container').innerHTML = html;
+      
+      if (currentQ === questions.length - 1) {
+        document.getElementById('nextBtn').innerText = "Reveal Destiny 👑";
+      } else {
+        document.getElementById('nextBtn').innerText = "Next Question";
+      }
+    }
+
+    function nextQuestion() {
+      const selected = document.querySelector('input[name="trait"]:checked');
+      if (!selected) {
+        alert("Please select an option first!");
+        return;
+      }
+      
+      scores[selected.value]++;
+      currentQ++;
+      
+      if (currentQ < questions.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      let maxScore = 0;
+      let winner = "valor";
+      for (let key in scores) {
+        if (scores[key] > maxScore) {
+          maxScore = scores[key];
+          winner = key;
+        }
+      }
+
+      const resData = aiPortraits[winner];
+      const resBox = document.getElementById('result-ui');
+      
+      // Show loading animation
+      resBox.innerHTML = `
+        <div style="padding: 40px 20px;">
+          <div class="spinner"></div>
+          <p style="color: #c5a059; font-size: 1.1rem; margin-top: 15px;">Generating your Royal AI Portrait ✨</p>
+        </div>
+      `;
+      resBox.style.display = 'block';
+      document.getElementById('quiz-ui').style.display = 'none';
+      
+      // Show result after delay
+      setTimeout(() => {
+        resBox.innerHTML = `
+          <h2 style="font-size: 1.8rem; margin-bottom: 20px;">${resData.title}</h2>
+          <div class="img-container">
+            <div class="ai-badge">AI Portrait ✨</div>
+            <img src="${resData.img}" alt="${resData.alt}" 
+                 onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&h=600&fit=crop'; this.alt='Majestic Royal Portrait'; this.parentNode.querySelector('.ai-badge').style.display='none';">
+          </div>
+          <p style="font-size: 1.1rem; margin: 25px 0;"><strong>${resData.desc}</strong></p>
+          <button onclick="location.reload()">Return to the Throne (Restart)</button>
+        `;
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
